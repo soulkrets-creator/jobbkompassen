@@ -1,0 +1,16 @@
+STARTA LOKALT
+
+1. Öppna kommandotolken i projektmappen.
+2. Kör:
+
+python -m http.server 8000
+
+3. Öppna:
+
+http://localhost:8000/rss-test.html
+
+4. När testsidan fungerar, öppna:
+
+http://localhost:8000/
+
+Detta förändrar inte webbplatsens filer och kräver inte Python på Bahnhof. Det är bara en lokal testserver så att webbläsaren inte kör sidan via file://.

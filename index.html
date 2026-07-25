@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <title>Jobbkompassen - aktuella jobb och utbildningar</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#aktuella-jobb">Hoppa till aktuella jobb</a>
+  <header class="site-header">
+    <div class="brand-block">
+      <p class="eyebrow">Privat statisk portal</p>
+      <h1>Jobbkompassen</h1>
+      <p>Aktuella jobb och relevanta utbildningar samlade på ett ställe.</p>
+    </div>
+    <nav class="anchor-nav" aria-label="Sidans innehåll">
+      <a href="#aktuella-jobb">Aktuella jobb</a>
+      <a href="#utbildningar">Utbildningar</a>
+      <a href="#rss-info">Om RSS</a>
+    </nav>
+  </header>
+  <main>
+    <section id="aktuella-jobb" class="content-section" aria-labelledby="jobs-heading">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Live från Platsbanken</p>
+          <h2 id="jobs-heading">Aktuella jobb</h2>
+        </div>
+      </div>
+      <p class="rss-message" data-job-status>Hämtar aktuella annonser...</p>
+      <div class="job-controls" aria-label="Välj jobbsökning">
+        <button type="button" data-job-mode="precise">Precist spår</button>
+        <button type="button" data-job-mode="broad">Brett spår</button>
+      </div>
+      <div class="job-list" data-job-list></div>
+      <div class="feed-widget-grid search-fallback-grid">
+        <article class="feed-widget-card">
+          <div class="feed-widget-heading">
+            <p class="eyebrow">Indeed</p>
+            <h3>Precist jobbflöde</h3>
+          </div>
+          <p>Indeed stoppar ofta maskinell RSS-hämtning, men den vanliga sökningen går att öppna manuellt.</p>
+          <a class="button-link" href="https://se.indeed.com/jobs?q=%28produktionsoperat%C3%B6r+OR+processoperat%C3%B6r+OR+driftoperat%C3%B6r+OR+lageradministrat%C3%B6r+OR+terminaladministrat%C3%B6r+OR+godsmottagare+OR+orderadministrat%C3%B6r+OR+orderhandl%C3%A4ggare+OR+administrat%C3%B6r+OR+handl%C3%A4ggare+OR+arkivassistent+OR+transportadministrat%C3%B6r+OR+s%C3%A4kerhetsadministrat%C3%B6r+OR+s%C3%A4kerhetshandl%C3%A4ggare+OR+informationssamordnare+OR+process%C3%B6vervakare+OR+e-handelskoordinator+OR+digitaliseringsassistent+OR+kulturv%C3%A4rd%29&l=Stockholms+L%C3%A4n&radius=25" target="_blank" rel="noopener noreferrer">Öppna sökningen</a>
+        </article>
+        <article class="feed-widget-card">
+          <div class="feed-widget-heading">
+            <p class="eyebrow">Indeed</p>
+            <h3>Brett jobbflöde</h3>
+          </div>
+          <p>Det breda spåret finns kvar som direktlänk om du vill jämföra med Indeed manuellt.</p>
+          <a class="button-link" href="https://se.indeed.com/jobs?q=%28logistik+OR+lager+OR+terminal+OR+godsmottagning+OR+transport+OR+arkiv+OR+digitalisering+OR+informationshantering+OR+e-handel+OR+kulturarv%29&l=Stockholms+L%C3%A4n&radius=25" target="_blank" rel="noopener noreferrer">Öppna sökningen</a>
+        </article>
+      </div>
+    </section>
+    <section id="utbildningar" class="content-section" aria-labelledby="education-heading">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Kurser och resurser</p>
+          <h2 id="education-heading">Utbildningar efter område</h2>
+        </div>
+      </div>
+      <div class="education-groups" data-education-groups></div>
+      <div class="education-video">
+        <div>
+          <p class="eyebrow">Video</p>
+          <h3>Fördjupning</h3>
+        </div>
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/CzMbznbN3xk?si=aksPjL6ojwKcR9Ld" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+    <section id="rss-info" class="content-section compact-section" aria-labelledby="rss-info-heading">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Information</p>
+          <h2 id="rss-info-heading">Om flödena inte visas</h2>
+        </div>
+      </div>
+      <div class="status-card">
+        <p>Startsidan använder Arbetsförmedlingens öppna JobTech API för att visa aktuella annonser direkt. De gamla Indeed-RSS-länkarna finns kvar som manuella söklänkar och kan testas separat via <a href="rss-test.html">RSS-testet</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Jobbkompassen lagrar inga personuppgifter, cookies eller lokala markeringar.</p>
+  </footer>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

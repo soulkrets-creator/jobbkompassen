@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <title>Test av jobbflöde</title>
+  <style>:root{color-scheme:light;--bg:#f7f6f1;--panel:#fffdfa;--text:#20231f;--muted:#686b63;--line:#dad6ca;--accent:#286f61;--accent-strong:#19574d;--warning-bg:#fff5df;--warning-line:#d8a94f;--ok-bg:#edf8f2;--shadow:0 12px 28px rgba(42,39,31,.08)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}a{color:var(--accent-strong);text-underline-offset:.2em}button,.button-link{display:inline-flex;align-items:center;justify-content:center;min-height:2.65rem;border:1px solid var(--accent);border-radius:.4rem;background:var(--accent);color:#fff;padding:.65rem .9rem;text-decoration:none;cursor:pointer}.skip-link{position:absolute;left:-999px;top:.75rem;background:var(--panel);padding:.75rem;border:1px solid var(--line)}.skip-link:focus{left:.75rem}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.site-header,main,.site-footer{width:min(1120px,calc(100% - 2rem));margin:0 auto}.site-header{padding:clamp(2rem,5vw,4rem) 0 1.5rem;border-bottom:1px solid var(--line)}.brand-block{max-width:760px}.eyebrow{margin:0 0 .35rem;color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}h1,h2,h3{line-height:1.08;margin:0}h1{font-size:clamp(2.7rem,8vw,5.8rem)}h2{font-size:clamp(1.55rem,3vw,2.4rem)}h3{font-size:1.12rem}.brand-block p:last-child{max-width:620px;margin:1rem 0 0;color:var(--muted);font-size:1.12rem}.anchor-nav{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}.anchor-nav a{border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);padding:.55rem .8rem;text-decoration:none}.content-section{padding:clamp(1.6rem,4vw,3rem) 0;border-bottom:1px solid var(--line)}.compact-section{padding-bottom:2rem}.section-title{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1rem}.rss-message,.status-card{border:1px solid var(--line);border-radius:.5rem;background:var(--panel);padding:.9rem;color:var(--muted)}.rss-message.warning{border-color:var(--warning-line);background:var(--warning-bg);color:var(--text)}.rss-message.ok{background:var(--ok-bg);color:var(--text)}.feed-widget-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}.feed-widget-card,.education-card,.status-card{border:1px solid var(--line);border-radius:.5rem;background:var(--panel);padding:1rem;box-shadow:var(--shadow)}.feed-widget-card{display:grid;gap:.8rem}.feed-widget-frame{min-height:520px;overflow:hidden;border:1px solid var(--line);border-radius:.45rem;background:#fff}.feed-widget-frame iframe{width:100%!important;max-width:100%!important}.widget-credit{font-size:.8rem;color:var(--muted)}.tag{display:inline-flex;border:1px solid var(--line);border-radius:999px;color:var(--muted);padding:.22rem .55rem;font-size:.82rem}.education-groups{display:grid;gap:1.4rem}.education-group{display:grid;gap:.8rem}.education-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.education-card{display:grid;gap:.7rem}.education-card p{margin:0;color:var(--muted)}.site-footer{padding:1.5rem 0 2.2rem;color:var(--muted)}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}@media(max-width:860px){.section-title{align-items:start;flex-direction:column}.feed-widget-grid{grid-template-columns:1fr}.education-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.site-header,main,.site-footer{width:min(100% - 1rem,1120px)}.anchor-nav{display:grid}.education-grid{grid-template-columns:1fr}}</style>
+  <script>
+    window.testMessages = [];
+    function addStatus(message, variant) {
+      var box = document.querySelector("[data-diagnostics]");
+      if (!box) return;
+      var p = document.createElement("p");
+      p.textContent = message;
+      p.className = variant || "";
+      box.appendChild(p);
+      window.testMessages.push(message);
+    }
+    window.addEventListener("error", function(event) {
+      console.error("JavaScript-fel", event.error || event.message);
+      addStatus("Ett scriptfel inträffade. Full teknisk information finns i konsolen.", "warning");
+    });
+    window.addEventListener("unhandledrejection", function(event) {
+      console.error("Ohanterat löfte", event.reason);
+      addStatus("Ett scriptfel inträffade. Full teknisk information finns i konsolen.", "warning");
+    });
+    function feedMikleLoaded() {
+      addStatus("Feed.mikle-skriptet har laddats.", "ok");
+      if (typeof window.feedwind_show_widget_iframe === "function") {
+        addStatus("Widgetfunktionen är tillgänglig.", "ok");
+        createWidget();
+      } else {
+        addStatus("Feed.mikle laddades, men den äldre widgetfunktionen finns inte längre.", "warning");
+      }
+    }
+    function feedMikleFailed() {
+      addStatus("Feed.mikle-skriptet kunde inte laddas.", "warning");
+    }
+    function createWidget() {
+      var target = document.querySelector("[data-test-widget]");
+      if (!target) return;
+      try {
+        var script = document.createElement("script");
+        script.type = "text/javascript";
+        script.text = 'feedwind_show_widget_iframe(' + JSON.stringify({
+          rssmikle_url: "http://se.indeed.com/rss?q=%28produktionsoperat%C3%B6r+OR+processoperat%C3%B6r+OR+driftoperat%C3%B6r+OR+lageradministrat%C3%B6r+OR+terminaladministrat%C3%B6r+OR+godsmottagare+OR+orderadministrat%C3%B6r+OR+orderhandl%C3%A4ggare+OR+administrat%C3%B6r+OR+handl%C3%A4ggare+OR+arkivassistent+OR+transportadministrat%C3%B6r+OR+s%C3%A4kerhetsadministrat%C3%B6r+OR+s%C3%A4kerhetshandl%C3%A4ggare+OR+informationssamordnare+OR+process%C3%B6vervakare+OR+e-handelskoordinator+OR+digitaliseringsassistent+OR+kulturv%C3%A4rd%29&nl=&l=Stockholms+L%C3%A4n&radius=25",
+          rssmikle_frame_width: "100%",
+          rssmikle_frame_height: "520",
+          rssmikle_target: "_blank",
+          rssmikle_font: "Arial, Helvetica, sans-serif",
+          rssmikle_font_size: "13",
+          rssmikle_border: "off",
+          responsive: "on",
+          scrollbar: "on",
+          autoscroll: "off",
+          sort: "New",
+          rssmikle_title: "off",
+          rssmikle_item_description: "on",
+          rssmikle_item_description_length: "120",
+          rssmikle_item_date: "gl1",
+          article_num: "10"
+        }) + ');';
+        target.appendChild(script);
+        addStatus("RSS-widgeten skapades.", "ok");
+        addStatus("Om rutan nedan visar 'There is no content available' fungerar Feed.mikle, men Indeed-flödet levererar inget innehåll till widgeten.", "warning");
+      } catch (error) {
+        console.error("Widgetfel", error);
+        addStatus("RSS-widgeten kunde inte skapas. Öppna sökningen direkt eller kontrollera webbläsarens konsol.", "warning");
+      }
+      window.setTimeout(function() {
+        if (!document.querySelector("[data-test-widget] iframe")) {
+          addStatus("Ingen RSS-widget skapades inom tio sekunder.", "warning");
+        }
+      }, 10000);
+    }
+    function loadFeedMikleWithTimeout() {
+      addStatus("Väntar på Feed.mikle-scriptet i högst åtta sekunder...");
+
+      var finished = false;
+      var script = document.createElement("script");
+      script.src = "https://feed.mikle.com/js/rssmikle.js";
+      script.async = true;
+      script.onload = function() {
+        finished = true;
+        feedMikleLoaded();
+      };
+      script.onerror = function() {
+        finished = true;
+        feedMikleFailed();
+      };
+      document.head.appendChild(script);
+
+      window.setTimeout(function() {
+        if (finished || typeof window.feedwind_show_widget_iframe === "function") return;
+        addStatus("Feed.mikle-scriptet svarade inte inom åtta sekunder.", "warning");
+        addStatus("Det betyder att själva externa widget-scriptet fastnar eller blockeras i webbläsaren. Startsidan använder därför JobTech i stället, som fungerar utan Feed.mikle.", "warning");
+      }, 8000);
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      if (location.protocol === "file:") addStatus("Sidan körs via file://. Starta en lokal webbserver.", "warning");
+      if (location.hostname === "localhost" || location.hostname === "127.0.0.1") addStatus("Sidan körs via http://localhost.", "ok");
+      loadFeedMikleWithTimeout();
+    });
+  </script>
+</head>
+<body>
+  <main>
+    <section class="content-section">
+      <h1>Test av jobbflöde</h1>
+      <div class="status-card" data-diagnostics><p>Startar diagnostik...</p></div>
+      <div class="status-card">
+        <p><strong>Tolkning:</strong> Texten "There is no content available" kommer från Feed.mikle. Den betyder att widgeten har startat, men att Indeed-RSS:en inte gav några annonser till widgeten.</p>
+        <p>Startsidan använder därför JobTech/Platsbanken som fungerande jobbkälla.</p>
+      </div>
+      <div class="feed-widget-frame" data-test-widget></div>
+      <p>
+        <a class="button-link" href="https://se.indeed.com/jobs?q=%28produktionsoperat%C3%B6r+OR+processoperat%C3%B6r+OR+driftoperat%C3%B6r+OR+lageradministrat%C3%B6r+OR+terminaladministrat%C3%B6r+OR+godsmottagare+OR+orderadministrat%C3%B6r+OR+orderhandl%C3%A4ggare+OR+administrat%C3%B6r+OR+handl%C3%A4ggare+OR+arkivassistent+OR+transportadministrat%C3%B6r+OR+s%C3%A4kerhetsadministrat%C3%B6r+OR+s%C3%A4kerhetshandl%C3%A4ggare+OR+informationssamordnare+OR+process%C3%B6vervakare+OR+e-handelskoordinator+OR+digitaliseringsassistent+OR+kulturv%C3%A4rd%29&l=Stockholms+L%C3%A4n&radius=25" target="_blank" rel="noopener noreferrer">Öppna Indeed-sökningen</a>
+        <a class="button-link" href="https://feed.mikle.com/js/rssmikle.js" target="_blank" rel="noopener noreferrer">Testa Feed.mikle-scriptet</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>
